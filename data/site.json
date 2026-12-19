@@ -1,0 +1,282 @@
+{
+  "siteName": "Paróquia do Divino Salvador de Fânzeres",
+  "tagline": "Uma comunidade de fé, encontro e serviço",
+  "preview": true,
+  "previewMessage": "Pré-visualização do novo site. Horários e contactos carecem de confirmação da Paróquia.",
+  "hero": {
+    "eyebrow": "FÂNZERES · GONDOMAR",
+    "title": "Uma comunidade que acolhe e caminha junta",
+    "intro": "Bem-vindo à Paróquia do Divino Salvador de Fânzeres. Encontre aqui informação sobre a vida da comunidade, celebrações, catequese e serviço aos outros.",
+    "imageUrl": "/assets/igreja-fanzeres-ilustracao.png",
+    "imageAlt": "Desenho abstrato inspirado numa igreja, em tons verdes, ocres e marfim",
+    "imageCredit": "",
+    "imageCreditUrl": ""
+  },
+  "welcomeTitle": "Bem-vindo à Paróquia de Fânzeres",
+  "welcomeBody": "Este é o ponto de encontro digital da nossa comunidade. Consulte os horários, acompanhe as atividades e saiba como contactar a Paróquia. As informações ainda em preparação estão assinaladas para confirmação.",
+  "schedules": [
+    {
+      "place": "Igreja Matriz",
+      "day": "Horário das celebrações",
+      "time": "A confirmar",
+      "note": "Consulte novamente em breve.",
+      "published": true
+    },
+    {
+      "place": "Secretaria Paroquial",
+      "day": "Atendimento",
+      "time": "A confirmar",
+      "note": "Horário a confirmar pela Paróquia.",
+      "published": true
+    }
+  ],
+  "events": [],
+  "links": [
+    {
+      "label": "Santa Sé",
+      "url": "https://www.vatican.va/",
+      "description": "Site oficial do Vaticano"
+    },
+    {
+      "label": "Diocese do Porto",
+      "url": "https://www.diocese-porto.pt/pt",
+      "description": "Notícias e informação diocesana"
+    },
+    {
+      "label": "Agência Ecclesia",
+      "url": "https://agencia.ecclesia.pt/portal/",
+      "description": "Agência de informação da Igreja Católica em Portugal"
+    },
+    {
+      "label": "Rádio Renascença",
+      "url": "https://rr.pt/",
+      "description": "Ouvir e acompanhar a Renascença"
+    },
+    {
+      "label": "Santuário de Fátima",
+      "url": "https://www.fatima.pt/pt",
+      "description": "Informação e transmissões do Santuário"
+    },
+    {
+      "label": "Agenda da Diocese",
+      "url": "https://www.diocese-porto.pt/pt/agenda-1/",
+      "description": "Agenda pastoral do Porto"
+    },
+    {
+      "label": "Evangelho Quotidiano",
+      "url": "https://evangelhoquotidiano.org/PT/gospel",
+      "description": "Leituras e meditação diária"
+    },
+    {
+      "label": "Passo-a-Rezar",
+      "url": "https://passo-a-rezar.net/",
+      "description": "Propostas de oração diária"
+    },
+    {
+      "label": "Conferência Episcopal Portuguesa",
+      "url": "https://conferenciaepiscopal.pt/",
+      "description": "Conferência Episcopal Portuguesa"
+    },
+    {
+      "label": "Dehonianos",
+      "url": "https://www.dehonianos.org/",
+      "description": "Congregação dos Sacerdotes do Coração de Jesus"
+    },
+    {
+      "label": "Música Litúrgica",
+      "url": "https://www.liturgia.pt/musica/",
+      "description": "Recursos de música para a liturgia"
+    }
+  ],
+  "pages": [
+    {
+      "id": "parish",
+      "nav": "Paróquia",
+      "title": "A Paróquia",
+      "intro": "Conheça a história, os serviços e os órgãos da comunidade paroquial.",
+      "groups": [
+        {
+          "title": "História",
+          "items": [
+            "Em preparação pela Paróquia."
+          ]
+        },
+        {
+          "title": "Pároco",
+          "items": [
+            "Informação a confirmar."
+          ]
+        },
+        {
+          "title": "Conselho Económico",
+          "items": [
+            "Estatutos",
+            "Comissão da Capela de Manariz",
+            "Comissão da Capela do Seixo",
+            "Comissão da Capela de Santa Bárbara"
+          ]
+        },
+        {
+          "title": "Conselho Pastoral Paroquial",
+          "items": [
+            "Estatutos",
+            "Membros do plenário",
+            "Comissão permanente"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "liturgical",
+      "nav": "Pastoral Litúrgica",
+      "title": "Pastoral Litúrgica",
+      "intro": "Celebrações, sacramentos e equipas que servem a vida litúrgica da comunidade.",
+      "groups": [
+        {
+          "title": "Celebrações e horários",
+          "items": [
+            "Horários das missas — a confirmar",
+            "Marcações de missas — contacte a secretaria"
+          ]
+        },
+        {
+          "title": "Equipas litúrgicas",
+          "items": [
+            "Equipa de Liturgia",
+            "Leitores",
+            "Acólitos",
+            "Ministros Extraordinários da Comunhão",
+            "Grupos corais",
+            "Zeladoras"
+          ]
+        },
+        {
+          "title": "Sacramentos",
+          "items": [
+            "Batismo",
+            "Matrimónio",
+            "Confirmação (Crisma)",
+            "Unção dos Doentes",
+            "Reconciliação e Confissões",
+            "Eucaristia",
+            "Ordem"
+          ]
+        },
+        {
+          "title": "Tempos e festas",
+          "items": [
+            "Festas religiosas",
+            "Semana Santa",
+            "Devoção a Nossa Senhora — meses de maio e outubro"
+          ]
+        },
+        {
+          "title": "Documentação",
+          "items": [
+            "Informação para Batismos e Matrimónios a publicar."
+          ]
+        }
+      ]
+    },
+    {
+      "id": "catechetical",
+      "nav": "Pastoral Profética e Catequética",
+      "title": "Pastoral Profética e Catequética",
+      "intro": "Percursos de fé, formação e participação para crianças, jovens e adultos.",
+      "groups": [
+        {
+          "title": "Catequese",
+          "items": [
+            "Secretariado de Catequese",
+            "Catequistas",
+            "Grupos e horários",
+            "Matrículas e renovações",
+            "Plano de atividades",
+            "Festas e celebrações",
+            "Recursos"
+          ]
+        },
+        {
+          "title": "Jovens",
+          "items": [
+            "Secretariado da Juventude",
+            "Grupos e horários",
+            "Plano de atividades",
+            "Recursos"
+          ]
+        },
+        {
+          "title": "Escuteiros",
+          "items": [
+            "CNE — Corpo Nacional de Escutas",
+            "FNA — Fraternidade Nun’Álvares",
+            "Dirigentes",
+            "Grupos e horários",
+            "Plano de atividades",
+            "Recursos"
+          ]
+        },
+        {
+          "title": "Formação de adultos",
+          "items": [
+            "Crisma de adultos",
+            "Cursilhos de Cristandade",
+            "Catecumenato",
+            "Curso de Preparação para o Matrimónio"
+          ]
+        },
+        {
+          "title": "Movimentos",
+          "items": [
+            "Grupos missionários",
+            "Apostolado de Oração",
+            "Congregação Mariana",
+            "Equipas de Nossa Senhora"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "charity",
+      "nav": "Pastoral Caritativa",
+      "title": "Pastoral Caritativa",
+      "intro": "Grupos e serviços que acompanham e apoiam quem mais precisa.",
+      "groups": [
+        {
+          "title": "Conferência de São Vicente de Paulo",
+          "items": [
+            "Plano de atividades e formas de apoio — a publicar."
+          ]
+        },
+        {
+          "title": "Visitadores de doentes",
+          "items": [
+            "Informação a confirmar pela equipa."
+          ]
+        },
+        {
+          "title": "Grupo de acolhimento",
+          "items": [
+            "Informação a confirmar pela equipa."
+          ]
+        }
+      ]
+    }
+  ],
+  "contacts": {
+    "address": "Largo da Igreja, 4510-581 Fânzeres",
+    "email": "paroquia.fanzeres@gmail.com",
+    "phone": "220 963 148",
+    "officeHours": "A confirmar pela Paróquia",
+    "priestName": "",
+    "priestPhone": "",
+    "useful": [
+      "Emergências: 112"
+    ]
+  },
+  "gallery": [],
+  "location": {
+    "directionsUrl": "https://www.google.com/maps/dir/?api=1&destination=Largo+da+Igreja%2C+4510-581+F%C3%A2nzeres",
+    "mapUrl": "https://www.openstreetmap.org/?mlat=41.166438&mlon=-8.526930#map=17/41.166438/-8.526930"
+  }
+}

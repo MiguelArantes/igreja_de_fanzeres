@@ -1,0 +1,7 @@
+.env
+data/admin.json
+data/*.tmp
+uploads/*
+!uploads/.gitkeep
+node_modules/
+dist/

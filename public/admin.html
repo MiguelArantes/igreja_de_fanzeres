@@ -1,0 +1,158 @@
+<!doctype html>
+<html lang="pt-PT">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#f6f3eb">
+  <title>Gestão do site · Paróquia de Fânzeres</title>
+  <link rel="icon" href="/assets/favicon.svg" type="image/svg+xml">
+  <link rel="stylesheet" href="/admin.css">
+  <script defer src="/admin.js"></script>
+</head>
+<body>
+  <header class="admin-header">
+    <a class="admin-brand" href="/">
+      <span class="admin-mark" aria-hidden="true">✝</span>
+      <span><strong>Paróquia de Fânzeres</strong><small>Gestão do site</small></span>
+    </a>
+    <a class="back-to-site" href="/">Ver site <span aria-hidden="true">↗</span></a>
+  </header>
+  <main class="admin-main">
+    <section id="auth-view" class="auth-card" hidden>
+      <div class="auth-eyebrow">ÁREA RESERVADA</div>
+      <h1 id="auth-title">Gestão do site</h1>
+      <p id="auth-intro">Acede para atualizar a informação da Paróquia.</p>
+      <div id="auth-message" class="message" role="status" hidden></div>
+      <form id="setup-form" hidden>
+        <label for="setup-email">Email do primeiro administrador</label>
+        <input id="setup-email" type="email" autocomplete="username" required>
+        <label for="setup-password">Criar palavra-passe de administração</label>
+        <input id="setup-password" type="password" autocomplete="new-password" minlength="12" required>
+        <small>Usa pelo menos 12 caracteres. Esta palavra-passe ficará guardada de forma segura neste servidor.</small>
+        <button class="admin-button admin-button-primary" type="submit">Criar acesso</button>
+      </form>
+      <form id="login-form" hidden>
+        <label for="login-email">Email</label>
+        <input id="login-email" type="email" autocomplete="username">
+        <label for="login-password">Palavra-passe</label>
+        <input id="login-password" type="password" autocomplete="current-password" required>
+        <button class="admin-button admin-button-primary" type="submit">Entrar</button>
+      </form>
+    </section>
+
+    <section id="editor-view" hidden>
+      <div class="editor-heading">
+        <div><div class="auth-eyebrow">ÁREA RESERVADA</div><h1>Gerir conteúdos</h1><p>As alterações são publicadas no site quando guardas.</p></div>
+        <button id="logout-button" class="admin-button admin-button-outline" type="button">Terminar sessão</button>
+      </div>
+      <div id="save-message" class="message" role="status" hidden></div>
+      <div class="editor-shell">
+        <nav class="editor-tabs" aria-label="Áreas de gestão">
+          <button type="button" class="editor-tab active" data-tab="general">Página inicial</button>
+          <button type="button" class="editor-tab" data-tab="schedule">Horários e agenda</button>
+          <button type="button" class="editor-tab" data-tab="pages">Páginas pastorais</button>
+          <button type="button" class="editor-tab" data-tab="contacts">Contactos</button>
+          <button type="button" class="editor-tab" data-tab="gallery">Galeria</button>
+          <button type="button" class="editor-tab" data-tab="access">Acessos</button>
+        </nav>
+
+        <div class="editor-content">
+          <section class="editor-panel active" id="panel-general" data-panel="general">
+            <div class="panel-intro"><h2>Identidade e apresentação</h2><p>Atualiza o nome, a mensagem de entrada e a imagem principal.</p></div>
+            <div class="form-grid">
+              <label>Nome do site<input id="site-name" type="text"></label>
+              <label>Frase curta<input id="site-tagline" type="text"></label>
+              <label class="field-wide">Título da página inicial<input id="hero-title" type="text"></label>
+              <label class="field-wide">Texto de apresentação<textarea id="hero-intro" rows="3"></textarea></label>
+              <label>Pequeno título acima<input id="hero-eyebrow" type="text"></label>
+              <label>Endereço da imagem<input id="hero-image" type="url" placeholder="https://… ou /uploads/imagem.jpg"></label>
+              <label>Descrição da imagem<input id="hero-alt" type="text"></label>
+              <label>Crédito da imagem<input id="hero-credit" type="text"></label>
+              <label class="field-wide">Ligação para o crédito<input id="hero-credit-url" type="url" placeholder="https://…"></label>
+              <label class="field-wide">Título da mensagem de boas-vindas<input id="welcome-title" type="text"></label>
+              <label class="field-wide">Mensagem de boas-vindas<textarea id="welcome-body" rows="3"></textarea></label>
+            </div>
+            <div class="subsection-heading"><div><h3>Ligações úteis</h3><p>Atalhos mostrados na página inicial e no rodapé.</p></div><button id="add-link" type="button" class="admin-button admin-button-outline">Adicionar ligação</button></div>
+            <div id="link-editor" class="item-editor"></div>
+            <div class="preview-setting"><label class="check-line"><input id="preview-enabled" type="checkbox"><span>Mostrar aviso de pré-visualização no site</span></label><label class="field-wide">Texto do aviso<input id="preview-message" type="text"></label></div>
+          </section>
+
+          <section class="editor-panel" id="panel-schedule" data-panel="schedule">
+            <div class="panel-intro"><h2>Horários e agenda</h2><p>Publica os horários confirmados e os próximos encontros da comunidade.</p></div>
+            <div class="subsection-heading"><div><h3>Horários</h3><p>Marca “Mostrar no site” para apresentar uma linha.</p></div><button id="add-schedule" type="button" class="admin-button admin-button-outline">Adicionar horário</button></div>
+            <div id="schedule-editor" class="item-editor"></div>
+            <div class="subsection-heading subsection-gap"><div><h3>Agenda</h3><p>Eventos com a caixa assinalada aparecem na página inicial.</p></div><button id="add-event" type="button" class="admin-button admin-button-outline">Adicionar atividade</button></div>
+            <div id="event-editor" class="item-editor"></div>
+          </section>
+
+          <section class="editor-panel" id="panel-pages" data-panel="pages">
+            <div class="panel-intro"><h2>Páginas pastorais</h2><p>Atualiza os textos e as secções das áreas descritas na proposta.</p></div>
+            <div class="page-picker">
+              <div class="page-picker-heading"><strong>Escolhe a página</strong><span>Seleciona a página que queres atualizar.</span></div>
+              <div id="page-choices" class="page-choices" role="group" aria-label="Páginas pastorais"></div>
+            </div>
+            <div class="form-grid page-fields">
+              <label>Título da página<input id="page-title" type="text"></label>
+              <label>Nome no menu<input id="page-nav" type="text"></label>
+              <label class="field-wide">Texto de apresentação<textarea id="page-intro" rows="3"></textarea></label>
+            </div>
+            <div class="subsection-heading"><div><h3>Secções desta página</h3><p>Cada secção cria uma caixa no topo da página; os tópicos aparecem quando é selecionada.</p></div><button id="add-group" type="button" class="admin-button admin-button-outline">Adicionar secção</button></div>
+            <div id="group-editor" class="item-editor"></div>
+          </section>
+
+          <section class="editor-panel" id="panel-contacts" data-panel="contacts">
+            <div class="panel-intro"><h2>Contactos e localização</h2><p>Os dados atuais estão em rascunho até serem confirmados pela Paróquia.</p></div>
+            <div class="form-grid">
+              <label class="field-wide">Morada<input id="contact-address" type="text"></label>
+              <label>Email<input id="contact-email" type="email"></label>
+              <label>Telefone da Paróquia<input id="contact-phone" type="text"></label>
+              <label>Atendimento da Secretaria<input id="contact-hours" type="text"></label>
+              <label>Nome do pároco<input id="priest-name" type="text"></label>
+              <label>Telefone do pároco<input id="priest-phone" type="text"></label>
+              <label class="field-wide">Contactos úteis (um por linha)<textarea id="useful-contacts" rows="3"></textarea></label>
+              <label>Ligação para obter direções<input id="directions-url" type="url"></label>
+              <label>Ligação para o mapa<input id="map-url" type="url"></label>
+            </div>
+          </section>
+
+          <section class="editor-panel" id="panel-gallery" data-panel="gallery">
+            <div class="panel-intro"><h2>Galeria de fotografias</h2><p>Carrega fotografias da comunidade. Cada imagem pode ter legenda e crédito.</p></div>
+            <div class="upload-box">
+              <label>Escolher imagem<input id="gallery-file" type="file" accept="image/jpeg,image/png,image/webp,image/gif"></label>
+              <label>Legenda<input id="gallery-title" type="text" placeholder="Ex.: Festa da comunidade"></label>
+              <label>Crédito / autor<input id="gallery-credit" type="text" placeholder="Nome de quem fotografou"></label>
+              <label>Ligação para a licença ou origem<input id="gallery-credit-url" type="url" placeholder="https://… (se aplicável)"></label>
+              <button id="upload-image" class="admin-button admin-button-primary" type="button">Carregar fotografia</button>
+              <small>JPG, PNG, GIF ou WebP · máximo 8 MB por fotografia</small>
+            </div>
+            <div class="subsection-heading"><div><h3>Fotografias no site</h3><p>Desmarca uma fotografia para a ocultar temporariamente.</p></div></div>
+            <div id="gallery-editor" class="gallery-editor"></div>
+          </section>
+
+          <section class="editor-panel" id="panel-access" data-panel="access">
+            <div class="panel-intro"><h2>Acessos de administração</h2><p>Associa emails e cria um acesso individual para cada pessoa que vai gerir o site.</p></div>
+            <div class="access-note"><strong>Início de sessão com Google</strong><p>O email Gmail pode ser usado como nome de utilizador e palavra-passe. O botão “Entrar com Google” exige configuração de credenciais da Google e do domínio do site.</p></div>
+            <div class="subsection-heading"><div><h3>Acesso principal</h3><p>É a conta criada na primeira utilização. A palavra-passe atual mantém-se.</p></div></div>
+            <form id="primary-access-form" class="access-form">
+              <label>Email do administrador principal<input id="primary-admin-email" type="email" autocomplete="email" required></label>
+              <button class="admin-button admin-button-outline" type="submit">Associar email</button>
+            </form>
+            <div class="subsection-heading subsection-gap"><div><h3>Outros administradores</h3><p>Cria um acesso com email e palavra-passe. Entrega a palavra-passe à pessoa de forma privada.</p></div></div>
+            <form id="new-admin-form" class="access-form">
+              <label>Email<input id="new-admin-email" type="email" autocomplete="off" required></label>
+              <label>Palavra-passe inicial<input id="new-admin-password" type="password" autocomplete="new-password" minlength="12" required></label>
+              <small>Usa pelo menos 12 caracteres. As palavras-passe são guardadas como hashes.</small>
+              <button class="admin-button admin-button-primary" type="submit">Adicionar administrador</button>
+            </form>
+            <div class="subsection-heading subsection-gap"><div><h3>Acessos associados</h3></div></div>
+            <div id="admin-users-list" class="item-editor"></div>
+          </section>
+        </div>
+      </div>
+      <div class="save-bar"><span id="save-hint">Guarda as alterações para as publicar.</span><button id="save-button" class="admin-button admin-button-primary" type="button">Guardar alterações</button></div>
+    </section>
+  </main>
+  <footer class="admin-footer"><span>Paróquia do Divino Salvador de Fânzeres</span><a href="/">Voltar ao site</a></footer>
+</body>
+</html>
+

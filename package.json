@@ -1,0 +1,12 @@
+{
+  "name": "paroquia-fanzeres-site",
+  "version": "0.1.0",
+  "private": true,
+  "description": "Site modular da Paróquia do Divino Salvador de Fânzeres",
+  "scripts": {
+    "start": "node server.js"
+  },
+  "engines": {
+    "node": ">=18"
+  }
+}

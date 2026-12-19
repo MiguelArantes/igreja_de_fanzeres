@@ -6,6 +6,17 @@
   <meta name="theme-color" content="#f6f3eb">
   <meta name="description" content="Paróquia do Divino Salvador de Fânzeres — celebrações, catequese, comunidade e contactos.">
   <title>Paróquia do Divino Salvador de Fânzeres</title>
+  <link rel="canonical" href="https://miguelarantes.github.io/igreja_de_fanzeres/">
+  <meta property="og:type" content="website">
+  <meta property="og:locale" content="pt_PT">
+  <meta property="og:site_name" content="Paróquia do Divino Salvador de Fânzeres">
+  <meta property="og:title" content="Paróquia do Divino Salvador de Fânzeres">
+  <meta property="og:description" content="Celebrações, catequese, comunidade e contactos da Paróquia do Divino Salvador de Fânzeres.">
+  <meta property="og:url" content="https://miguelarantes.github.io/igreja_de_fanzeres/">
+  <meta property="og:image" content="https://miguelarantes.github.io/igreja_de_fanzeres/assets/igreja-fanzeres-1536.jpg">
+  <meta property="og:image:alt" content="Ilustração abstrata de uma igreja em tons de azul, verde e ocre.">
+  <meta name="twitter:card" content="summary_large_image">
+  <script type="application/ld+json" id="site-structured-data">{"@context":"https://schema.org","@type":"Organization","name":"Paróquia do Divino Salvador de Fânzeres","url":"https://miguelarantes.github.io/igreja_de_fanzeres/"}</script>
   <link rel="icon" href="/assets/favicon.svg" type="image/svg+xml">
   <link rel="stylesheet" href="/styles.css">
   <script defer src="/site.js"></script>
@@ -15,11 +26,11 @@
   <div id="preview-banner" class="preview-banner" hidden></div>
   <header class="site-header">
     <div class="header-inner">
-      <a class="brand" href="#inicio" aria-label="Página inicial da Paróquia">
+      <a class="brand" href="#inicio" data-page="home" aria-label="Página inicial da Paróquia">
         <span class="brand-mark" aria-hidden="true"><span>✝</span></span>
         <span class="brand-copy"><strong>Paróquia do Divino Salvador</strong><small>Fânzeres · Gondomar</small></span>
       </a>
-      <button class="menu-toggle" id="menu-toggle" aria-expanded="false" aria-controls="main-nav" aria-label="Abrir menu"><span></span><span></span></button>
+      <button class="menu-toggle" id="menu-toggle" type="button" aria-expanded="false" aria-controls="main-nav" aria-label="Abrir menu"><span></span><span></span></button>
       <nav class="main-nav" id="main-nav" aria-label="Navegação principal">
         <a href="#inicio" data-page="home">Início</a>
         <a href="#parish" data-page="parish">Paróquia</a>
@@ -44,7 +55,7 @@
     </div>
   </header>
 
-  <main id="main">
+  <main id="main" tabindex="-1">
     <div id="home-view">
       <section class="hero page-width" aria-labelledby="hero-title">
         <div class="hero-copy">
@@ -52,13 +63,13 @@
           <h1 id="hero-title">Uma comunidade que acolhe e caminha junta</h1>
           <p id="hero-intro" class="hero-intro">Bem-vindo à Paróquia do Divino Salvador de Fânzeres. Encontre aqui informação sobre a vida da comunidade, celebrações, catequese e serviço aos outros.</p>
           <div class="hero-actions">
-            <a class="button button-primary" href="#horarios">Ver horários <span aria-hidden="true">↓</span></a>
-            <a class="text-link" href="#agenda">Agenda da comunidade <span aria-hidden="true">↗</span></a>
+            <a class="button button-primary" href="#horarios" data-home-hash="horarios">Ver horários <span aria-hidden="true">↓</span></a>
+            <a class="text-link" href="#agenda" data-home-hash="agenda">Agenda da comunidade <span aria-hidden="true">↗</span></a>
           </div>
           <div class="hero-location"><span class="location-dot" aria-hidden="true"></span><span>Largo da Igreja, Fânzeres</span></div>
         </div>
         <figure class="hero-photo-wrap">
-          <div class="hero-photo-frame"><img id="hero-image" src="" alt="Igreja Matriz do Divino Salvador de Fânzeres"></div>
+          <div class="hero-photo-frame"><img id="hero-image" src="" alt="Ilustração abstrata inspirada numa igreja" width="1536" height="1024" loading="eager" fetchpriority="high" decoding="async" sizes="(max-width: 720px) 100vw, 50vw"></div>
           <figcaption class="photo-credit" id="hero-credit"></figcaption>
         </figure>
       </section>
@@ -120,9 +131,9 @@
           <p>A Igreja Matriz fica no Largo da Igreja, em Fânzeres. Consulte o mapa e planeie a sua visita.</p>
           <a class="button button-primary" id="directions-link" href="https://www.google.com/maps/" target="_blank" rel="noreferrer">Como chegar <span aria-hidden="true">↗</span></a>
         </div>
-        <div class="map-card" aria-label="Mapa da localização da Igreja Matriz de Fânzeres">
+        <div class="map-card" role="group" aria-labelledby="map-caption-title">
           <div class="map-pattern" aria-hidden="true"><span class="map-road road-one"></span><span class="map-road road-two"></span><span class="map-road road-three"></span><span class="map-block block-one"></span><span class="map-block block-two"></span><span class="map-block block-three"></span><span class="map-park"></span><span class="map-pin"><span></span></span></div>
-          <div class="map-caption"><span><strong>Igreja Matriz de Fânzeres</strong><small>Largo da Igreja · Fânzeres</small></span><a id="map-link" href="https://www.openstreetmap.org/" target="_blank" rel="noreferrer" aria-label="Abrir mapa">↗</a></div>
+          <div class="map-caption"><span><strong id="map-caption-title">Igreja Matriz de Fânzeres</strong><small>Largo da Igreja · Fânzeres</small></span><a id="map-link" href="https://www.openstreetmap.org/" target="_blank" rel="noopener noreferrer" aria-label="Abrir mapa da Igreja Matriz de Fânzeres">↗</a></div>
         </div>
       </section>
     </div>

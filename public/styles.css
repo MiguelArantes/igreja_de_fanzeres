@@ -68,5 +68,43 @@
 @media(max-width:900px){.main-nav a{padding:10px 2px;font-size:14px}}
 @media(max-width:620px){.main-nav a{padding:8px 0;font-size:12px}.page-section-options{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:8px}.section-option{width:100%;min-width:0;min-height:54px;padding:8px 10px;font-size:11px}}
 
+/* Acessibilidade: foco visível, controlos tácteis e texto com contraste reforçado. */
+:root{--muted:#586b78;--coral:#95513e}
+:focus-visible{outline:3px solid #1c384d!important;outline-offset:3px!important}
+.menu-toggle,.search-toggle{width:44px;height:44px;min-width:44px;min-height:44px}
+.header-inner{grid-template-columns:max-content minmax(0,1fr) 44px}
+.main-nav a{display:inline-flex;align-items:center;min-height:44px}
+.section-option{min-height:48px}
+.hero-intro{color:#506777}
+.hero-location,.page-back,.page-title-grid p,.group-card li,.gallery-card span,.gallery-card a,.search-empty,.search-result span,.section-help{color:#4d6574}
+.welcome-text p,.section-heading>p,.pastoral-intro p,.pastoral-card p,.resource-link>span:not(.outbound),.visit-copy p{color:#4d6574}
+.schedule-row span,.map-caption small,.contact-line,.empty-state,.photo-credit{color:#4d6574}
+.schedule-time,.panel-link span,.text-link span,.map-action-link{color:#795037}
+.footer-directions{color:#f4d893}
+.schedule-panel .panel-heading span{color:#5d6b76}
+.agenda-panel .panel-heading span{color:#d5e0e7}
+.agenda-panel .panel-link span{color:#f4d893}
+.pastoral-number{color:#795b35}
+.agenda-panel .agenda-empty,.event-row span{color:#d5e0e7}
+.main-nav a{color:#4d6574}
+.panel-icon{color:#77562c}
+.section-option-number{color:#80603d}
+.schedule-panel .panel-link{color:#4d6574}
+.footer-contacts a:not(.footer-directions),.footer-links a{display:flex;min-height:44px;align-items:center}
+.section-overline,.eyebrow{color:#80603d}
+.photo-credit{font-size:11px}
+.map-caption a,.footer-main a:focus-visible{min-width:44px;min-height:44px}
+#main{scroll-margin-top:120px}
+.text-link,.map-action-link,.page-back,.footer-directions{display:inline-flex;align-items:center;min-height:44px}
+.brand{min-height:44px}
+.contact-line a{display:inline-flex;align-items:center;min-height:44px}
+@media(max-width:900px){.main-nav a{min-height:46px}.header-inner{grid-template-columns:none}}
+@media(max-width:620px){.section-option{min-height:48px}.search-toggle{width:44px;height:44px}.header-inner{gap:12px}.brand{min-width:0}.brand-copy strong{max-width:210px}}
+.hero h1{min-width:0;overflow-wrap:break-word}
+@media(max-width:620px){.hero{grid-template-columns:minmax(0,1fr)}.hero-copy{min-width:0}.hero h1{max-width:100%;font-size:clamp(36px,10vw,42px);line-height:1.08;letter-spacing:-.04em}.hero-intro{font-size:15px;line-height:1.7}.brand-copy small{font-size:10px}.quick-link span{font-size:11px}.footer-bottom-inner{font-size:10px}}
+.footer-bottom-inner{color:#cdd7df}
+.footer-directions{color:#f4d893}
+.footer-photo-credit{color:#cdd7df}
+
 
 

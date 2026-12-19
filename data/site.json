@@ -7,7 +7,12 @@
     "eyebrow": "FÂNZERES · GONDOMAR",
     "title": "Uma comunidade que acolhe e caminha junta",
     "intro": "Bem-vindo à Paróquia do Divino Salvador de Fânzeres. Encontre aqui informação sobre a vida da comunidade, celebrações, catequese e serviço aos outros.",
-    "imageUrl": "/assets/igreja-fanzeres-ilustracao.png",
+    "imageUrl": "/assets/igreja-fanzeres-960.jpg",
+    "imageSrcSet": [
+      { "url": "/assets/igreja-fanzeres-640.jpg", "width": 640 },
+      { "url": "/assets/igreja-fanzeres-960.jpg", "width": 960 },
+      { "url": "/assets/igreja-fanzeres-1536.jpg", "width": 1536 }
+    ],
     "imageAlt": "Desenho abstrato inspirado numa igreja, em tons verdes, ocres e marfim",
     "imageCredit": "",
     "imageCreditUrl": ""
@@ -280,3 +285,4 @@
     "mapUrl": "https://www.openstreetmap.org/?mlat=41.166438&mlon=-8.526930#map=17/41.166438/-8.526930"
   }
 }
+

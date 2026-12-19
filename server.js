@@ -311,7 +311,21 @@ async function handler(req, res) {
       if (!filename || filename !== decodeURIComponent(url.pathname.slice('/uploads/'.length))) throw new HttpError(404, 'Ficheiro não encontrado.');
       return await serveFile(res, path.join(UPLOAD_DIR, filename), 'public, max-age=86400');
     }
-    const route = url.pathname === '/admin' || url.pathname === '/admin/' ? '/admin.html' : url.pathname;
+    const pageIds = new Set(['gallery', 'contacts']);
+    const routeSlugs = { parish: 'paroquia', liturgical: 'pastoral-liturgica', catechetical: 'catequese', charity: 'pastoral-caritativa', gallery: 'galeria', contacts: 'contactos' };
+    try {
+      const publicSite = JSON.parse(await fsp.readFile(SITE_FILE, 'utf8'));
+      for (const page of publicSite.pages || []) {
+        pageIds.add(page.id);
+        pageIds.add(routeSlugs[page.id] || page.id);
+      }
+      pageIds.add('galeria');
+      pageIds.add('contactos');
+    } catch { /* The regular content endpoint reports a readable error below. */ }
+    const pageRoute = url.pathname.replace(/^\/+|\/+$/g, '');
+    const route = url.pathname === '/admin' || url.pathname === '/admin/'
+      ? '/admin.html'
+      : pageIds.has(pageRoute) ? '/index.html' : url.pathname;
     const relative = decodeURIComponent(route.replace(/^\/+/, '') || 'index.html');
     const file = path.resolve(PUBLIC_DIR, relative);
     if (!file.startsWith(`${PUBLIC_DIR}${path.sep}`) && file !== path.join(PUBLIC_DIR, 'index.html')) throw new HttpError(404, 'Página não encontrada.');
@@ -340,3 +354,4 @@ async function main() {
 }
 
 main().catch(error => { console.error(error.message); process.exitCode = 1; });
+

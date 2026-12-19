@@ -1,5 +1,7 @@
 (() => {
   const $ = (selector, root = document) => root.querySelector(selector);
+  const siteBase = new URL('./', document.currentScript.src);
+  const routeSlugs = { parish: 'paroquia', liturgical: 'pastoral-liturgica', catechetical: 'catequese', charity: 'pastoral-caritativa', gallery: 'galeria', contacts: 'contactos' };
   const make = (tag, className, text) => {
     const node = document.createElement(tag);
     if (className) node.className = className;
@@ -7,8 +9,18 @@
     return node;
   };
   const external = (href) => {
-    try { const url = new URL(href, window.location.origin); return ['https:', 'http:', 'mailto:', 'tel:'].includes(url.protocol) ? url.href : '#'; }
+    try {
+      const value = String(href || '').trim();
+      const url = /^(https?:|mailto:|tel:)/i.test(value) ? new URL(value) : new URL(value.replace(/^\/+/, ''), siteBase);
+      return ['https:', 'http:', 'mailto:', 'tel:'].includes(url.protocol) ? url.href : '#';
+    }
     catch { return '#'; }
+  };
+
+  const pageHref = (id, section = '') => {
+    const url = new URL(id === 'home' ? './' : `${encodeURIComponent(routeSlugs[id] || id)}/`, siteBase);
+    if (section) url.searchParams.set('section', section);
+    return `${url.pathname}${url.search}`;
   };
   const cleanTel = (value) => `tel:${String(value || '').replace(/[^+\d]/g, '')}`;
 
@@ -93,8 +105,12 @@
     setText('#welcome-body', site.welcomeBody || '');
     const image = $('#hero-image');
     image.alt = hero.imageAlt || 'Igreja Matriz do Divino Salvador de Fânzeres';
+    if (Array.isArray(hero.imageSrcSet) && hero.imageSrcSet.length) {
+      image.srcset = hero.imageSrcSet.map(item => `${external(item.url)} ${Number(item.width)}w`).join(', ');
+    }
+    image.sizes = '(max-width: 720px) 100vw, 50vw';
     image.src = external(hero.imageUrl || '');
-    image.addEventListener('error', () => { image.removeAttribute('src'); image.alt = 'Imagem da igreja disponível quando houver ligação à Internet'; }, { once: true });
+    image.addEventListener('error', () => { image.removeAttribute('src'); image.removeAttribute('srcset'); image.alt = 'Ilustração da igreja temporariamente indisponível'; }, { once: true });
     const credit = $('#hero-credit');
     credit.replaceChildren();
     if (hero.imageCredit) {
@@ -141,21 +157,42 @@
   }
 
   function renderSectionSelector(root, pageId, sections, selectedId) {
-    const nav = make('div', 'page-section-nav');
+    const nav = make('nav', 'page-section-nav');
+    nav.setAttribute('aria-label', 'Navegação da página');
     const active = sections.find(section => section.id === selectedId) || sections[0];
     const options = make('div', 'page-section-options');
-    options.setAttribute('role', 'group');
+    options.setAttribute('role', 'tablist');
     options.setAttribute('aria-label', 'Secções desta página');
     let activeTabId = '';
     for (const [index, section] of sections.entries()) {
       const option = make('button', 'section-option', section.title);
       option.type = 'button';
       option.id = `section-tab-${pageId}-${section.id}`;
-      option.setAttribute('aria-pressed', String(section.id === active?.id));
+      option.setAttribute('role', 'tab');
+      option.setAttribute('aria-selected', String(section.id === active?.id));
+      option.setAttribute('aria-controls', 'page-section-panel');
+      option.tabIndex = section.id === active?.id ? 0 : -1;
       option.replaceChildren(make('span', 'section-option-number', String(index + 1).padStart(2, '0')), make('span', 'section-option-name', section.title));
       if (section.id === active?.id) activeTabId = option.id;
       option.addEventListener('click', () => {
-        if (section.id !== selectedId) window.location.hash = `${pageId}/${section.id}`;
+        if (section.id !== selectedId) {
+          window.history.pushState({}, '', pageHref(pageId, section.id));
+          showPage();
+        }
+      });
+      option.addEventListener('keydown', event => {
+        const index = sections.findIndex(item => item.id === section.id);
+        let next = index;
+        if (event.key === 'ArrowRight' || event.key === 'ArrowDown') next = (index + 1) % sections.length;
+        else if (event.key === 'ArrowLeft' || event.key === 'ArrowUp') next = (index - 1 + sections.length) % sections.length;
+        else if (event.key === 'Home') next = 0;
+        else if (event.key === 'End') next = sections.length - 1;
+        else return;
+        event.preventDefault();
+        const nextSection = sections[next];
+        window.history.pushState({}, '', pageHref(pageId, nextSection.id));
+        showPage();
+        $(`#section-tab-${pageId}-${nextSection.id}`)?.focus();
       });
       options.append(option);
     }
@@ -170,7 +207,7 @@
     const cards = (site.pages || []).filter(page => ['parish', 'liturgical', 'catechetical', 'charity'].includes(page.id));
     cards.forEach((page, index) => {
       const card = make('a', 'pastoral-card');
-      card.href = `#${page.id}`;
+      card.href = pageHref(page.id);
       card.dataset.page = page.id;
       card.append(make('span', 'pastoral-number', String(index + 1).padStart(2, '0')));
       card.append(make('h3', '', page.nav || page.title));
@@ -271,11 +308,11 @@
 
   function searchIndex() {
     const results = [];
-    results.push({ title: site.siteName, detail: site.welcomeBody || 'Página inicial', href: '#inicio' });
+    results.push({ title: site.siteName, detail: site.welcomeBody || 'Página inicial', href: pageHref('home') });
     for (const page of site.pages || []) {
-      results.push({ title: page.nav || page.title, detail: page.intro || '', href: `#${page.id}` });
+      results.push({ title: page.nav || page.title, detail: page.intro || '', href: pageHref(page.id) });
       for (const section of sectionsFor(page.id, page)) {
-        results.push({ title: section.title, detail: section.kind === 'group' ? (section.group.items || []).join(' · ') : '', href: `#${page.id}/${section.id}` });
+        results.push({ title: section.title, detail: section.kind === 'group' ? (section.group.items || []).join(' · ') : '', href: pageHref(page.id, section.id) });
       }
     }
     for (const [pageId, sections] of Object.entries(specialSections)) {
@@ -283,17 +320,17 @@
         const detail = pageId === 'contacts' && section.kind === 'parish'
           ? [site.contacts?.address, site.contacts?.phone, site.contacts?.email].filter(Boolean).join(' · ')
           : section.title;
-        results.push({ title: section.title, detail, href: `#${pageId}/${section.id}` });
+        results.push({ title: section.title, detail, href: pageHref(pageId, section.id) });
       }
     }
     for (const event of site.events || []) {
-      if (event.published !== false && event.title) results.push({ title: event.title, detail: [event.date, event.details].filter(Boolean).join(' · '), href: event.url || '#agenda' });
+      if (event.published !== false && event.title) results.push({ title: event.title, detail: [event.date, event.details].filter(Boolean).join(' · '), href: event.url || `${pageHref('home')}#agenda` });
     }
     for (const schedule of site.schedules || []) {
-      if (schedule.published !== false && schedule.place) results.push({ title: schedule.place, detail: [schedule.day, schedule.time, schedule.note].filter(Boolean).join(' · '), href: '#liturgical' });
+      if (schedule.published !== false && schedule.place) results.push({ title: schedule.place, detail: [schedule.day, schedule.time, schedule.note].filter(Boolean).join(' · '), href: pageHref('liturgical') });
     }
     for (const item of site.gallery || []) {
-      if (item.published !== false && item.title) results.push({ title: item.title, detail: item.credit || 'Fotografia da Paróquia', href: '#gallery/fotografias' });
+      if (item.published !== false && item.title) results.push({ title: item.title, detail: item.credit || 'Fotografia da Paróquia', href: pageHref('gallery', 'fotografias') });
     }
     for (const link of site.links || []) results.push({ title: link.label, detail: link.description || '', href: link.url, external: true });
     return results;
@@ -321,12 +358,21 @@
   }
 
   function currentPage() {
+    const relative = window.location.pathname.startsWith(siteBase.pathname)
+      ? window.location.pathname.slice(siteBase.pathname.length).replace(/(?:^|\/)index\.html$/i, '').replace(/^\/+|\/+$/g, '')
+      : '';
+    const pathSlug = relative.split('/')[0];
+    if (pathSlug) return Object.entries(routeSlugs).find(([, slug]) => slug === pathSlug)?.[0] || pathSlug;
     const hash = window.location.hash.replace(/^#/, '');
     if (!hash || hash === 'inicio' || hash === 'home') return 'home';
-    return hash.split('/')[0];
+    const legacyId = hash.split('/')[0];
+    const knownPages = new Set(['gallery', 'contacts', ...(site?.pages || []).map(page => page.id)]);
+    return knownPages.has(legacyId) ? legacyId : 'home';
   }
 
   function currentSection() {
+    const querySection = new URLSearchParams(window.location.search).get('section');
+    if (querySection) return querySection;
     const hash = window.location.hash.replace(/^#/, '');
     const raw = hash.split('/')[1] || '';
     try { return decodeURIComponent(raw); } catch { return raw; }
@@ -353,10 +399,15 @@
     document.querySelectorAll('[data-page]').forEach(node => {
       const active = node.dataset.page === id;
       node.classList.toggle('active', active);
+      node.href = pageHref(node.dataset.page);
       if (active) node.setAttribute('aria-current', 'page'); else node.removeAttribute('aria-current');
+    });
+    document.querySelectorAll('[data-home-hash]').forEach(node => {
+      node.href = `${pageHref('home')}#${encodeURIComponent(node.dataset.homeHash)}`;
     });
     $('#main-nav').classList.remove('open');
     $('#menu-toggle').setAttribute('aria-expanded', 'false');
+    $('#menu-toggle').setAttribute('aria-label', 'Abrir menu');
     if (isHome) {
       document.title = site.siteName;
       return;
@@ -368,16 +419,17 @@
     intro.append(make('div', 'section-overline', 'VIDA DA PARÓQUIA'), make('h1', '', page?.title || (id === 'gallery' ? 'Galeria' : 'Contactos')));
     heading.append(intro, make('p', '', page?.intro || (id === 'gallery' ? 'Momentos e imagens da vida da comunidade.' : 'Estamos disponíveis para ajudar.')));
     view.append(make('a', 'page-back', '← Voltar à página inicial'));
-    view.lastChild.href = '#inicio';
+    view.lastChild.href = pageHref('home');
     view.lastChild.dataset.page = 'home';
     view.append(heading);
     const sections = sectionsFor(id, page);
     if (sections.length) {
-      const activeSection = sections.find(section => section.id === currentSection()) || sections[0];
+      const defaultSection = id === 'contacts' ? 'paroquia' : sections[0]?.id;
+      const activeSection = sections.find(section => section.id === currentSection()) || sections.find(section => section.id === defaultSection) || sections[0];
       const activeTabId = renderSectionSelector(view, id, sections, activeSection.id);
       const sectionContent = make('div', 'page-section-content');
       sectionContent.id = 'page-section-panel';
-      sectionContent.setAttribute('role', 'region');
+      sectionContent.setAttribute('role', 'tabpanel');
       sectionContent.setAttribute('aria-labelledby', activeTabId);
       sectionContent.tabIndex = 0;
       if (activeSection.kind === 'group') sectionContent.append(renderGroupSection(activeSection.group));
@@ -390,7 +442,7 @@
       view.append(make('div', 'empty-state', 'Esta secção está a ser preparada pela Paróquia.'));
     }
     document.title = `${page?.title || (id === 'gallery' ? 'Galeria' : 'Contactos')} · ${site.siteName}`;
-    window.scrollTo({ top: 0, behavior: 'smooth' });
+    window.scrollTo({ top: 0, behavior: matchMedia('(prefers-reduced-motion: reduce)').matches ? 'auto' : 'smooth' });
   }
 
   function render() {
@@ -410,14 +462,31 @@
   }
 
   async function start() {
-    const response = await fetch('/api/content', { cache: 'no-store' });
+    const contentUrl = document.documentElement.dataset.staticSite === 'true' ? new URL('data/site.json', siteBase) : '/api/content';
+    const response = await fetch(contentUrl, { cache: 'no-store' });
     if (!response.ok) throw new Error('Não foi possível carregar o site.');
     site = await response.json();
     render();
     window.addEventListener('hashchange', showPage);
+    window.addEventListener('popstate', showPage);
     $('#menu-toggle').addEventListener('click', () => {
       const open = $('#main-nav').classList.toggle('open');
       $('#menu-toggle').setAttribute('aria-expanded', String(open));
+      $('#menu-toggle').setAttribute('aria-label', open ? 'Fechar menu' : 'Abrir menu');
+    });
+    document.addEventListener('keydown', event => {
+      if (event.key === 'Escape' && !searchPanel.hidden) {
+        searchPanel.hidden = true;
+        searchToggle.setAttribute('aria-expanded', 'false');
+        searchToggle.setAttribute('aria-label', 'Abrir pesquisa');
+        searchToggle.focus();
+      }
+      if (event.key === 'Escape' && $('#main-nav').classList.contains('open')) {
+        $('#main-nav').classList.remove('open');
+        $('#menu-toggle').setAttribute('aria-expanded', 'false');
+        $('#menu-toggle').setAttribute('aria-label', 'Abrir menu');
+        $('#menu-toggle').focus();
+      }
     });
     const searchToggle = $('#search-toggle');
     const searchPanel = $('#search-panel');
@@ -452,3 +521,4 @@
     console.error(error);
   });
 })();
+

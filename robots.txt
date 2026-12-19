@@ -1,0 +1,4 @@
+User-agent: *
+Allow: /
+Sitemap: https://miguelarantes.github.io/igreja_de_fanzeres/sitemap.xml
+
